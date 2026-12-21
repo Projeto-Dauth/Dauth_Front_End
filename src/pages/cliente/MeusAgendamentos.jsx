@@ -7,6 +7,7 @@ import Icon from '@/components/ui/Icons'
 import Avatar from '@/components/ui/Avatar'
 import { PageSpinner } from '@/components/ui/Spinner'
 import logo from '@/logo-dauth-agendamentos.png'
+import { GorroNatal, LuzesNatal } from '@/components/ui/Natal'
 import EmptyState from '@/components/ui/EmptyState'
 import useAuthStore from '@/store/authStore'
 import api from '@/lib/api'
@@ -48,9 +49,10 @@ function ClienteSidebar({ user, onClose }) {
   }
 
   return (
-    <aside className="flex flex-col gap-0.5 bg-surface-2 border-r border-line px-4 py-6 w-60 min-w-[240px] h-full overflow-y-auto">
+    <aside className="relative flex flex-col gap-0.5 bg-surface-2 border-r border-line px-4 py-6 w-60 min-w-[240px] h-full overflow-y-auto">
+      <LuzesNatal />
       <div className="flex items-center gap-2.5 px-2 pb-4 mb-1 border-b border-line">
-        <img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover shrink-0" />
+        <GorroNatal><img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover shrink-0" /></GorroNatal>
         <div className="flex-1 font-display font-semibold text-[13.5px] truncate">Dauth Agendamentos</div>
         {onClose && (
           <button onClick={onClose} className="p-1.5 rounded-lg text-ink-4 hover:bg-surface-3 transition-colors">
