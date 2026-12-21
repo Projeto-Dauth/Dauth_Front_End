@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Icon from '@/components/ui/Icons'
 import NotificationDrawer from '@/components/ui/NotificationDrawer'
 import logo from '@/logo-dauth-agendamentos.png'
+import { GorroNatal } from '@/components/ui/Natal'
 import useAuthStore from '@/store/authStore'
 import useNotificationStore from '@/store/notificationStore'
 import useWhatsappStatusStore from '@/store/whatsappStatusStore'
@@ -69,7 +70,7 @@ export default function AppLayout({ sidebar, children }) {
           >
             <Icon name="menu" size={18} />
           </button>
-          <img src={logo} alt="Dauth" className="w-9 h-9 rounded-lg object-cover" />
+          <GorroNatal><img src={logo} alt="Dauth" className="w-9 h-9 rounded-lg object-cover" /></GorroNatal>
           <div className="font-display font-semibold text-[13.5px] flex-1">Dauth Agendamentos</div>
 
           {/* alerta de WhatsApp desconectado — Admin only */}

@@ -7,6 +7,7 @@ import api from '@/lib/api'
 import useAuthStore from '@/store/authStore'
 import { useToast } from '@/context/ToastContext'
 import logo from '@/logo-dauth-agendamentos.png'
+import { NATAL, GorroNatal, NeveNatal } from '@/components/ui/Natal'
 
 const ROLE_REDIRECT = {
   Admin: '/admin',
@@ -102,13 +103,14 @@ export default function LoginPage() {
 
       {/* Brand section — desktop only */}
       <div className="hidden md:flex flex-col justify-between w-[420px] shrink-0 bg-brand px-12 py-14 grain">
+        <NeveNatal className="text-white/50" />
         <div className="flex items-center gap-3">
-          <img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover" />
+          <GorroNatal><img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover" /></GorroNatal>
           <span className="font-display font-semibold text-[14px] text-white/90">Dauth Agendamentos</span>
         </div>
         <div>
           <p className="font-serif text-[46px] font-light leading-[1.15] text-white tracking-wide mb-6">
-            Beleza com<br />excelência.
+            {NATAL ? <>Boas<br />festas.</> : <>Beleza com<br />excelência.</>}
           </p>
           <p className="text-[13.5px] text-white/60 leading-relaxed max-w-[280px]">
             Gerencie agendamentos, profissionais e caixa do Salão da Candi em um só lugar.
@@ -118,12 +120,13 @@ export default function LoginPage() {
       </div>
 
       {/* Form side */}
-      <div className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-sm">
+      <div className="relative flex-1 flex items-center justify-center px-4 py-12">
+        <NeveNatal className="text-gold/50 md:hidden" />
+        <div className="relative w-full max-w-sm">
 
           {/* Brand — mobile only */}
           <div className="flex flex-col items-center mb-8 md:hidden">
-            <img src={logo} alt="Dauth" className="w-14 h-14 rounded-xl object-cover mb-4" />
+            <GorroNatal><img src={logo} alt="Dauth" className="w-14 h-14 rounded-xl object-cover mb-4" /></GorroNatal>
             <h1 className="font-display font-medium text-[28px] tracking-tight">Dauth Agendamentos</h1>
             <p className="text-ink-3 text-[13px] mt-1">Salão da Candi</p>
           </div>

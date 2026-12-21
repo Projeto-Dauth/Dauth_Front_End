@@ -40,6 +40,16 @@
   animation: fade-in 0.22s ease-out both;
 }
 
+/* ── Natal — ver src/components/ui/Natal.jsx ── */
+@keyframes natal-neve { from { transform: translateY(-3%); } to { transform: translateY(100%); } }
+@keyframes natal-luz { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.natal-floco { animation: natal-neve linear infinite; }
+.natal-luz { animation: natal-luz 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .natal-neve { display: none; }
+  .natal-luz { animation: none; }
+}
+
 /* ── Portal landing page ── */
 .ph-warm-1 { background: linear-gradient(135deg, #ead9bc 0%, #d4a89a 50%, #b87a5e 100%); }
 .ph-warm-2 { background: linear-gradient(160deg, #f1e3d6 0%, #c9a57b 100%); }

@@ -8,6 +8,7 @@ import { useToast } from '@/context/ToastContext'
 import useAuthStore from '@/store/authStore'
 import api from '@/lib/api'
 import logo from '@/logo-dauth-agendamentos.png'
+import { NATAL, GorroNatal, LuzesNatal, NeveNatal } from '@/components/ui/Natal'
 
 const STEPS = ['Serviço', 'Profissional', 'Data e hora', 'Seus dados', 'Confirmar']
 const DOWS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -278,8 +279,9 @@ export default function AgendarPage() {
 
       {/* Top bar */}
       <div className="flex justify-between items-center px-4 md:px-10 py-4 md:py-[22px] border-b border-line bg-surface sticky top-0 z-10">
+        <LuzesNatal lampadas={80} />
         <div className="flex items-center gap-2.5">
-          <img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover shrink-0" />
+          <GorroNatal><img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover shrink-0" /></GorroNatal>
           <div className="font-display font-semibold text-[15px] md:text-[17px]">Dauth Agendamentos</div>
         </div>
         {isAuthenticated ? (
@@ -695,9 +697,10 @@ export default function AgendarPage() {
         {/* ── SUCESSO ─────────────────────────────────────────────────── */}
         {step === 4 && confirmed && (
           <div
-            className="border border-line rounded-2xl px-5 md:px-8 py-10 md:py-12 text-center"
+            className="relative border border-line rounded-2xl px-5 md:px-8 py-10 md:py-12 text-center"
             style={{ background: 'linear-gradient(180deg, #e3ebd9 0%, #ffffff 100%)' }}
           >
+            <NeveNatal className="text-gold/50" />
             <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-success text-white inline-flex items-center justify-center mb-5">
               <Icon name="check" size={26} />
             </div>
@@ -710,7 +713,8 @@ export default function AgendarPage() {
             <div className="font-mono text-[12px] md:text-[13px] text-ink-3 mb-8">
               com {selectedProf?.name}
             </div>
-            <div className="flex flex-col sm:flex-row justify-center gap-3">
+            {NATAL && <p className="text-[14px] text-ink-2 -mt-3 mb-6">Boas festas!</p>}
+            <div className="relative flex flex-col sm:flex-row justify-center gap-3">
               <Button variant="primary" onClick={() => {
                 const dest = user?.role === 'Admin' ? '/admin' : user?.role === 'Profissional' ? '/profissional' : '/cliente'
                 navigate(dest)
