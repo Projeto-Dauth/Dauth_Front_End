@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import logo from '@/logo-dauth-agendamentos.png'
+import { GorroNatal, LuzesNatal } from '@/components/ui/Natal'
 import Avatar from '@/components/ui/Avatar'
 import Icon from '@/components/ui/Icons'
 import api from '@/lib/api'
@@ -85,12 +86,14 @@ export default function Sidebar({ navItems, footerUser, footerRole, width = '264
   return (
     <aside
       data-tour="sidebar"
-      className="flex flex-col gap-0.5 bg-surface-2 border-r border-line px-4 py-6 h-full overflow-hidden"
+      className="relative flex flex-col gap-0.5 bg-surface-2 border-r border-line px-4 py-6 h-full overflow-hidden"
       style={{ width, minWidth: width }}
     >
+      <LuzesNatal />
+
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-2 pb-4 mb-1 border-b border-line">
-        <img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover shrink-0" />
+        <GorroNatal><img src={logo} alt="Dauth" className="w-11 h-11 rounded-lg object-cover shrink-0" /></GorroNatal>
         <div className="flex-1 min-w-0">
           <div className="font-display font-semibold text-[13.5px] leading-none truncate">Dauth Agendamentos</div>
         </div>
